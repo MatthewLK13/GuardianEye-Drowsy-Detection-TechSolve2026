@@ -1,37 +1,58 @@
-# GuardianEye Backend
+# 🛠️ GuardianEye Backend
 
-FastAPI backend for GuardianEye hackathon demo.
+This is the core engine for the GuardianEye safety monitoring system. It provides high-performance APIs for driver authentication, session management, and real-time fatigue analysis.
 
-## Run
+## 📁 Structure
 
-```bash
-py -3.11 -m venv venv
-venv\Scripts\activate
-# Windows
-venv\Scripts\activate# macOS/Linux
-source .venv/bin/activate
+-   `app/api/`: REST endpoints grouped by feature (auth, sessions, drowsiness, etc.).
+-   `app/core/`: Global configurations and security settings.
+-   `app/db/`: Database session management and models.
+-   `app/schemas/`: Pydantic models for request/response validation.
+-   `ai_station/`: Local processing scripts for camera-based detection.
 
-pip install -r requirements.txt
-python seed.py
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
+## 🛠️ Installation & Execution
 
-## Demo accounts
+### Prerequisites
+- Python 3.11+
+- Webcam (for AI Station)
 
-```text
-Driver:  driver01 / 123456
-Manager: manager01 / 123456
-```
+### Steps
+1.  **Environment Setup**:
+    ```bash
+    py -3.11 -m venv venv
+    source venv/bin/activate # Windows: venv\Scripts\activate
+    ```
+2.  **Install Dependencies**:
+    ```bash
+    pip install -r requirements.txt
+    ```
+3.  **Database Seeding**:
+    Initialize the database with demo accounts and vehicles.
+    ```bash
+    python seed.py
+    ```
+4.  **Run Server**:
+    ```bash
+    uvicorn main:app --reload --host 0.0.0.0 --port 8000
+    ```
 
-## Main API
+## 📡 API Endpoints
 
-- POST `/api/auth/login`
-- GET `/api/auth/me`
-- GET `/api/vehicles/my-vehicles`
-- POST `/api/sessions/start`
-- POST `/api/sessions/{session_id}/stop`
-- POST `/api/drowsiness/analyze-frame`
-- GET `/api/manager/events`
-- GET `/api/manager/summary`
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `POST` | `/api/auth/login` | Driver/Manager login |
+| `GET` | `/api/vehicles/my-vehicles` | List vehicles assigned to driver |
+| `POST` | `/api/sessions/start` | Initialize a new monitoring session |
+| `POST` | `/api/drowsiness/analyze-frame` | AI Station frame analysis |
+| `GET` | `/api/manager/events` | Fetch latest safety events |
 
-Open docs: `http://localhost:8000/docs`
+Explore the full interactive documentation at: `http://localhost:8000/docs`
+
+## 🧠 AI Integration
+
+The `ai_station` module uses **MediaPipe Face Landmarker** to track:
+- **EAR (Eye Aspect Ratio)**: Detects eye closure duration.
+- **MAR (Mouth Aspect Ratio)**: Detects yawning (planned).
+- **Head Orientation**: Detects distraction.
+
+Status updates are pushed to the backend, which then manages the alert escalation state for the connected frontend.

@@ -1,50 +1,51 @@
-# Welcome to your Expo app 👋
+# 📱 GuardianEye Frontend
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+The GuardianEye mobile application is built with **React Native** and **Expo**, providing a seamless interface for drivers to monitor their safety and receive critical alerts.
 
-## Get started
+## ✨ Features
 
-1. Install dependencies
+-   **Dashboard**: Quick access to active vehicles and session history.
+-   **Live Monitor**: Real-time visualization of drowsiness alerts.
+-   **Smart Alerts**: Visual and audio notifications using `expo-av`, with escalation logic.
+-   **Manager View**: (For manager accounts) Real-time fleet monitoring and summaries.
 
-   ```bash
-   npm install
-   ```
+## 🚀 Getting Started
 
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+### 1. Install Dependencies
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2. Configure Environment
+Create a `.env` file or update the API client config in `src/api/client.ts` to point to your backend IP:
+```typescript
+const BASE_URL = 'http://YOUR_BACKEND_IP:8000/api';
+```
 
-## Learn more
+### 3. Run the App
+```bash
+# Start Expo Metro Bundler
+npx expo start
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+Use the **Expo Go** app on your physical device or an emulator to scan the QR code.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🛠️ Tech Stack
 
-## Join the community
+-   **Framework**: Expo / React Native (SDK 52)
+-   **Routing**: Expo Router (File-based)
+-   **Styling**: NativeWind (Tailwind CSS)
+-   **State Management**: React Hooks + AsyncStorage for tokens
+-   **Icons**: Lucide React Native / FontAwesome
 
-Join our community of developers creating universal apps.
+## 📁 Directory Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+-   `app/`: Expo Router pages and navigation tabs.
+-   `src/api/`: API clients and service logic.
+-   `components/`: Reusable UI components (Alert cards, buttons, etc.).
+-   `hooks/`: Custom React hooks for session tracking and auth.
+-   `assets/`: Images and audio files for alerts.
+
+---
+
+Developed for **GuardianEye - TechSolve 2026**.
