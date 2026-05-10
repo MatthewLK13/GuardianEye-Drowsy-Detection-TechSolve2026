@@ -1,0 +1,70 @@
+### Health
+GET http://localhost:8000/health
+
+### Login Driver
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "driver01",
+  "password": "123456"
+}
+
+### Login Manager
+POST http://localhost:8000/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "manager01",
+  "password": "123456"
+}
+
+### Me
+GET http://localhost:8000/api/auth/me
+Authorization: Bearer {{driver_token}}
+
+### My Vehicles
+GET http://localhost:8000/api/vehicles/my-vehicles
+Authorization: Bearer {{driver_token}}
+
+### Start Session
+POST http://localhost:8000/api/sessions/start
+Authorization: Bearer {{driver_token}}
+Content-Type: application/json
+
+{
+  "vehicle_id": 1,
+  "latitude": 10.762622,
+  "longitude": 106.660172
+}
+
+### Analyze Frame
+POST http://localhost:8000/api/drowsiness/analyze-frame
+Authorization: Bearer {{driver_token}}
+Content-Type: application/json
+
+{
+  "session_id": 1,
+  "image_base64": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD...",
+  "speed_kmh": 42,
+  "latitude": 10.762622,
+  "longitude": 106.660172
+}
+
+### Stop Session
+POST http://localhost:8000/api/sessions/1/stop
+Authorization: Bearer {{driver_token}}
+Content-Type: application/json
+
+{
+  "latitude": 10.762622,
+  "longitude": 106.660172
+}
+
+### Manager Summary
+GET http://localhost:8000/api/manager/summary
+Authorization: Bearer {{manager_token}}
+
+### Manager Events
+GET http://localhost:8000/api/manager/events
+Authorization: Bearer {{manager_token}}
